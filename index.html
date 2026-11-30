@@ -315,7 +315,21 @@
       content: "· ";
     }
   </style>
-  <script src="transition.js"></script></head>
+  <script src="transition.js"></script>
+<style>
+/* ===== Typing animation for homepage headline ===== */
+.welcome-content h1.tw-ready .tw-char { opacity: 0; }
+.welcome-content h1.tw-ready .tw-char.tw-on { opacity: 1; transition: opacity 0.5s ease; }
+.welcome-content h1.tw-typing::after {
+  content: "|";
+  color: #c79a4a;
+  font-weight: 300;
+  margin-left: 2px;
+  animation: tw-blink 0.7s steps(1) infinite;
+}
+@keyframes tw-blink { 50% { opacity: 0; } }
+</style>
+</head>
   <body>
     <div class="topbar">
       <div class="container topbar-inner">
@@ -1417,6 +1431,55 @@
       </div>
     </footer>
     <script src="script.js"></script>
+<script>
+  (function () {
+    var h1 = document.querySelector(".welcome-content h1");
+    if (!h1) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    var SPEED = 70; // ms per letter (change as you like)
+
+    h1.setAttribute("aria-label", h1.textContent.replace(/\s+/g, " ").trim());
+
+    var chars = [];
+    function wrap(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.replace(/\s+/g, " ").split("").forEach(function (ch) {
+            if (ch === " ") {
+              frag.appendChild(document.createTextNode(" "));
+            } else {
+              var s = document.createElement("span");
+              s.className = "tw-char";
+              s.setAttribute("aria-hidden", "true");
+              s.textContent = ch;
+              frag.appendChild(s);
+              chars.push(s);
+            }
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName !== "BR") {
+          wrap(n);
+        }
+      });
+    }
+    wrap(h1);
+
+    h1.classList.add("tw-ready", "tw-typing");
+
+    var i = 0;
+    var timer = setInterval(function () {
+      if (i < chars.length) {
+        chars[i].classList.add("tw-on");
+        i++;
+      } else {
+        clearInterval(timer);
+        h1.classList.remove("tw-typing");
+      }
+    }, SPEED);
+  })();
+</script>
     <script>
       function openGmailEnquiry(event) {
         event.preventDefault();
