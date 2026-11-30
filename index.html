@@ -316,7 +316,20 @@
     }
   </style>
   <script src="transition.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300&display=swap" />
 <style>
+/* ===== Warp carousel (Acts & Rules) ===== */
+.acts-warp-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: clamp(360px, 44vw, 520px);
+  margin-top: 60px;
+}
+@media (max-width: 700px) {
+  .acts-warp-stage { margin-top: 40px; height: 360px; }
+}
+
 /* ===== Typing animation for homepage headline ===== */
 .welcome-content h1.tw-ready .tw-char { opacity: 0; }
 .welcome-content h1.tw-ready .tw-char.tw-on { opacity: 1; transition: opacity 0.5s ease; }
@@ -1130,6 +1143,9 @@
 
     </div>
 
+    <!-- Warp carousel animation -->
+    <div class="acts-warp-stage" data-warp-carousel data-background="#f1f7fc" aria-label="Direct tax, GST and corporate law highlights"></div>
+
 </section>
 
       <section class="forms-modern" id="forms">
@@ -1431,6 +1447,7 @@
       </div>
     </footer>
     <script src="script.js"></script>
+    <script src="warp-carousel.js" defer></script>
 <script>
   (function () {
     var h1 = document.querySelector(".welcome-content h1");
