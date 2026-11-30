@@ -3500,3 +3500,34 @@ textarea:focus {
 .update-card figure img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
 .update-card figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
 .update-card .update-source { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; }
+
+
+
+
+
+
+/* ===== Typing animation for homepage headline ===== */
+.welcome-content h1.tw-ready .tw-char {
+    opacity: 0;
+}
+
+.welcome-content h1.tw-ready .tw-char.tw-on {
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+/* Blinking cursor while typing */
+.welcome-content h1.tw-typing::after {
+    content: "|";
+    color: #c79a4a;
+    font-weight: 300;
+    margin-left: 2px;
+    animation: tw-blink 0.7s steps(1) infinite;
+}
+
+@keyframes tw-blink {
+    50% { opacity: 0; }
+}
+
+
+
